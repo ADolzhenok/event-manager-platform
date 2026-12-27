@@ -1,0 +1,4 @@
+ALTER TABLE locations
+    ALTER COLUMN name SET NOT NULL,
+    ALTER COLUMN address SET NOT NULL,
+    ALTER COLUMN capacity SET NOT NULL;

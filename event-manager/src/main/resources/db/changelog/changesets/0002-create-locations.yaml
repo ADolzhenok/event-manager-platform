@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0002-create-locations
+      author: vda
+      changes:
+        - createTable:
+            tableName: locations
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  name: address
+                  type: VARCHAR(255)
+              - column:
+                  name: capacity
+                  type: INT
+
