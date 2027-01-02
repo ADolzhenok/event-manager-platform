@@ -8,7 +8,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/event_manager
     username: postgres
-    password: postgres
+    password: root
 
   jpa:
     hibernate:
@@ -19,6 +19,11 @@ spring:
   liquibase:
     enabled: true
     change-log: classpath:/db/changelog/changelog-master.yaml
+
+  docker:
+    compose:
+      file: infra/docker-compose.base.yml
+      lifecycle-management: start-only
 
 logging:
   level:
