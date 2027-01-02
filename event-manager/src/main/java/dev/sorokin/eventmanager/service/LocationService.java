@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
+import static dev.sorokin.eventmanager.utils.ValidationUtils.validateId;
+
 @Service
 public class LocationService {
 
@@ -21,7 +23,7 @@ public class LocationService {
     }
 
     public Location findById(Long id){
-        validateParams(id);
+        validateId(id);
 
         return LocationConverter.toDomain(
                 locationRepository.findById(id)
@@ -38,8 +40,8 @@ public class LocationService {
         validateParams(location);
         validateLocationFields(location);
 
-        LocationEntity newLocation = locationRepository.save(LocationConverter.toEntity(location));
-        return LocationConverter.toDomain(newLocation);
+        LocationEntity createdLocation = locationRepository.save(LocationConverter.toEntity(location));
+        return LocationConverter.toDomain(createdLocation);
     }
 
     @Transactional
@@ -64,14 +66,6 @@ public class LocationService {
 
         return LocationConverter.toDomain(
                 locationRepository.save(LocationConverter.toEntity(updatedLocation)));
-    }
-
-    private void validateParams(Long id){
-        Objects.requireNonNull(id, "Location id cannot be null");
-
-        if (id <= 0){
-            throw new IllegalArgumentException("Location id must be positive");
-        }
     }
 
     private void validateParams(Location location){

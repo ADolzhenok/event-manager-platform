@@ -16,15 +16,15 @@ public class LocationEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @Column
-    String name;
+    private String name;
 
     @Column
-    String address;
+    private String address;
 
     @Column
-    Integer capacity;
+    private Integer capacity;
 
 }
